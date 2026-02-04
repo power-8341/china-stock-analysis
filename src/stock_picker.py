@@ -33,13 +33,13 @@ class StockPickerPlugin:
     PLUGIN_NAME = "A股选股插件"
     
     def __init__(self):
+        self.config = config
         self.results = {
             'timestamp': datetime.now().strftime(self.config.output.datetime_format),
             'plugin': self.PLUGIN_NAME,
             'version': self.VERSION,
             'strategies': {}
         }
-        self.config = config
     
     def strategy_yijiner(self, top_n: int = 20) -> List[Dict]:
         """
